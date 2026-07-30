@@ -1,0 +1,22 @@
+input.clearButton {
+        display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    line-height: 1;
+    padding: 0px;
+    margin: 0px;
+    border-radius: 100px;
+    transform: rotate(45deg);
+    position: relative;
+    top: -8px;
+    right: 28px;
+}
+.dscf7_signature_inner {
+    display: inline-flex;
+    position: relative;
+}
+.dscfw_name_label {
+    font-size: 15px;
+}
