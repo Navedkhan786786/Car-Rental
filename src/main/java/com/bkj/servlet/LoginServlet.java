@@ -56,7 +56,7 @@ public class LoginServlet extends HttpServlet {
                 session.setAttribute("userEmail", rs.getString("email"));
 
                 // Redirect to home or dashboard
-                response.sendRedirect("index.html");
+                response.sendRedirect("index.jsp");
                 out.println("<h2 style='color:green;text-align:center;'>Login Successful!</h2>");
             } else {
                 // ❌ Invalid login
@@ -73,3 +73,4 @@ public class LoginServlet extends HttpServlet {
         }
     }
 }
+

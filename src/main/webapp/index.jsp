@@ -1,5 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+    <%
+       String userName = (String)session.getAttribute("userName");
+     %>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -40,21 +43,38 @@
                 </button>
                 <div class="collapse navbar-collapse justify-content-between px-3" id="navbarCollapse">
                     <div class="navbar-nav ml-auto py-0">
-                        <a href="index.html" class="nav-item nav-link active">Home</a>
+
+                        <a href="index.jsp" class="nav-item nav-link">Home</a>
                         <a href="about.jsp" class="nav-item nav-link">About</a>
                         <a href="car.jsp" class="nav-item nav-link">Cars</a>
-                        <a href="register.jsp" class="nav-item nav-link">Ragister</a>
                         <a href="contact.jsp" class="nav-item nav-link">Contact</a>
-                    </div>
+                        
+
+                      <%
+                        if(userName==null){
+                       %>
+
+                        <a href="register.jsp" class="nav-item nav-link">Register</a>
+                        <a href="login1.jsp" class="nav-item nav-link">Login</a>
+
+                      <%
+                        }else{
+                       %>
+
+                       <span class="nav-item nav-link text-warning">
+                       <%=userName%>
+                       </span>
+                       <a href="LogoutServlet" class="nav-item nav-link">Logout</a>
+                      <%
+                        }
+                      %>
+
+                   </div>
                 </div>
             </nav>
         </div>
     </div>
     <!-- Navbar End -->
-
-
-    
-
 
    <!-- Carousel Start -->
 <div class="container-fluid p-0 mb-5">
@@ -64,7 +84,7 @@
 
             <!-- Slide 1 -->
             <div class="carousel-item active">
-                <img src="img/car232.png" class="d-block w-100 carousel-img" alt="Car Rental">
+                <img src="img/car15.png" class="d-block w-100 carousel-img" alt="Car Rental">
 
                 <div class="carousel-caption d-flex align-items-center justify-content-center">
                     
@@ -73,7 +93,7 @@
 
             <!-- Slide 2 -->
             <div class="carousel-item">
-                <img src="img/carousel-2.jpg" class="d-block w-100 carousel-img" alt="Car Rental">
+                <img src="img/car14.jpeg" class="d-block w-100 carousel-img" alt="Car Rental">
 
                 <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
                     <div class="text-center">
@@ -428,13 +448,6 @@
         </div>
     </div>
     <!-- Banner End -->
-
-
-
-
-
-   
-
 
     <!-- Vendor Start -->
 <style>

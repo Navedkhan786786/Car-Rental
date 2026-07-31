@@ -1,4 +1,15 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%
+String name=(String)session.getAttribute("userName");
+String email=(String)session.getAttribute("userEmail");
+
+if(name==null)
+{
+    response.sendRedirect("login1.jsp");
+    return;
+}
+%>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -76,10 +87,10 @@
                         <form action="contactSubmit.jsp" method="post">
                             <div class="row">
                                 <div class="col-6 form-group">
-                                    <input type="text" name="name" class="form-control p-4" placeholder="Your Name" required="required">
+                                    <input type="text" name="name" class="form-control p-4" value="<%=name%>" readonly>
                                 </div>
                                 <div class="col-6 form-group">
-                                    <input type="email" name="email" class="form-control p-4" placeholder="Your Email" required="required">
+                                    <input type="email" name="email" class="form-control p-4" value="<%=email%>" readonly>
                                 </div>
                             </div>
                             <div class="form-group">
